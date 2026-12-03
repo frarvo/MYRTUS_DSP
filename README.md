@@ -4,7 +4,7 @@ AXI4-Stream EMG envelope accelerator for the AMD Kria KV260.
 
 The DSP chain runs in the Programmable Logic (PL): five notch biquads per channel, rectification, an 8 Hz second-order Butterworth low-pass, and decimation by 40. The Processing System (PS) moves the data with an AXI DMA, driven from Linux through `/dev/uniss_dma`.
 
-This repository contains the Vitis HLS and Vivado flows that turn the HLS IP into a bitstream, and the RTL simulation that checks the IP against the HLS golden vectors. The layout follows the [mdc-suite/AXI-based-driver-applications](https://github.com/mdc-suite/AXI-based-driver-applications) reference, commit `da60275`.
+This repository contains the Vitis HLS and Vivado flows that turn the HLS IP into a bitstream, and the RTL simulation that checks the IP against the HLS golden vectors. The layout follows the [mdc-suite/AXI-based-driver-applications](https://github.com/mdc-suite/AXI-based-driver-applications) reference.
 
 ## Requirements for the custom IP
 
