@@ -49,7 +49,7 @@ MYRTUS_DSP/
     │           ├── myrtus_system.bit.bin
     │           └── pl.dtsi
     └── ubuntu-drivers/
-        ├── readme.md
+        ├── README.md
         ├── set_env.sh
         ├── install_libs.sh
         └── axidma-driver/
