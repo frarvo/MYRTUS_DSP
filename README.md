@@ -32,36 +32,36 @@ Fixed-point scale: input counts = round(mV × 16384), clipped to int16 (±1.9999
 
 ```text
 MYRTUS_DSP/
-├── README.md                          this file
+├── README.md                                      This file
 └── kv260/
     ├── applications/
-    │   ├── README.md
+    │   ├── README.md                              Overview of the applications
     │   └── dsp/
-    │       ├── vitis_hls/             HLS C simulation and IP export
-    │       │   ├── README.md          Vitis HLS flow
-    │       │   ├── run_hls.tcl
-    │       │   └── src/               DUT, patched testbench, recorded input
-    │       ├── vivado/                Stages 3 and 4: block design, synthesis, bitstream
-    │       │   ├── README.md          Vivado flow
-    │       │   └── hlsPlatformdDesign_2024.tcl
-    │       └── sw/
-    │           ├── README.md
-    │           ├── myrtus_system.bit.bin
-    │           └── pl.dtsi
-    └── ubuntu-drivers/
-        ├── README.md
-        ├── set_env.sh
-        ├── install_libs.sh
+    │       ├── vitis_hls/                         HLS simulation and IP export
+    │       │   ├── README.md                      Vitis HLS flow
+    │       │   ├── run_hls.tcl                    Project, C simulation, synthesis, IP export
+    │       │   └── src/                           DUT, patched testbench, recorded input
+    │       ├── vivado/                            Block design, synthesis, bitstream
+    │       │   ├── README.md                      Vivado flow
+    │       │   └── hlsPlatformdDesign_2024.tcl    Block design generation
+    │       └── sw/                                Board-side files
+    │           ├── README.md                      Deploy
+    │           ├── myrtus_system.bit.bin          Bitstream
+    │           └── pl.dtsi                        Device-tree overlay
+    └── ubuntu-drivers/                            Linux driver for /dev/uniss_dma
+        ├── README.md                              Driver instructions
+        ├── set_env.sh                             Downloads, builds and installs the driver
+        ├── install_libs.sh                        Installs build libraries and kernel headers
         └── axidma-driver/
-            ├── README.md
-            ├── Makefile
-            └── axidma.c
+            ├── README.md                          Driver usage and ioctl table
+            ├── Makefile                           Builds axidma.ko
+            └── axidma.c                           Kernel module source
 ```
 
 ## Where to start
 
 1. [Vitis HLS flow](kv260/applications/dsp/vitis_hls/README.md): Build the IP.
 2. [Vivado flow](kv260/applications/dsp/vivado/README.md): Block design and bitstream generation.
-3. [Driver installation](kv260/ubuntu-drivers/readme.md): Ubuntu driver installation.
+3. [Driver installation](kv260/ubuntu-driver/readme.md): Ubuntu driver installation.
 4. [Deploy on the PL](kv260/applications/dsp/README.md): Bitstream deployment.
 
