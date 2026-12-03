@@ -33,22 +33,30 @@ Fixed-point scale: input counts = round(mV × 16384), clipped to int16 (±1.9999
 ```text
 MYRTUS_DSP/
 ├── README.md                          this file
-├── kv260/
-│   └── applications/
-│       └── dsp/
-│           ├── vitis_hls/             Stage 1: HLS C simulation and IP export
-│           │   ├── README.md          Vitis HLS flow
-│           │   ├── run_hls.tcl
-│           │   └── src/               DUT, patched testbench, recorded input
-│           └── vivado/                Stages 3 and 4: block design, synthesis, bitstream
-│               ├── README.md          Vivado flow
-│               └── build_myrtus.tcl
-└── sim/                               Stage 2: Vivado XSim RTL testbench (see the Vivado README)
-    ├── run_xsim.bat
-    └── tb_myrtus_dsp.v
+└── kv260/
+    ├── applications/
+    │   ├── README.md
+    │   └── dsp/
+    │       ├── vitis_hls/             HLS C simulation and IP export
+    │       │   ├── README.md          Vitis HLS flow
+    │       │   ├── run_hls.tcl
+    │       │   └── src/               DUT, patched testbench, recorded input
+    │       ├── vivado/                Stages 3 and 4: block design, synthesis, bitstream
+    │       │   ├── README.md          Vivado flow
+    │       │   └── hlsPlatformdDesign_2024.tcl
+    │       └── sw/
+    │           ├── myrtus_system.bit.bin
+    │           └── pl.dtsi
+    └── ubuntu-drivers/
+        ├── readme.md
+        ├── set_env.sh
+        ├── install_libs.sh
+        └── axidma-driver/
+            ├── README.md
+            ├── Makefile
+            └── axidma.c
 ```
 
-`sim/` sits at the repository root, next to `kv260/`, because `run_xsim.bat` finds the HLS project relative to its own folder.
 
 ## Flow and status
 
